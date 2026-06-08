@@ -55,6 +55,8 @@ public class SecurityConfig
                         url -> url
                                 .requestMatchers("/api/v1/admin/**").hasAuthority(RoleName.ROLE_ADMIN.toString())
                                 .requestMatchers("/api/v1/user/**").hasAuthority(RoleName.ROLE_USER.toString())
+                                .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register", "/api/v1/auth/refresh-token").permitAll()
+                                .requestMatchers("/api/v1/auth/logout").authenticated()
                                 .anyRequest().permitAll()
                 )
                 .authenticationProvider(authenticationProvider())

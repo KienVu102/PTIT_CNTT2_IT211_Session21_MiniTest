@@ -5,10 +5,12 @@ import com.example.base_spring_boot.models.constants.RoleName;
 import com.example.base_spring_boot.models.dtos.req.LoginReq;
 import com.example.base_spring_boot.models.dtos.req.RegisterReq;
 import com.example.base_spring_boot.models.dtos.res.JwtRes;
+import com.example.base_spring_boot.models.entities.RefreshToken;
 import com.example.base_spring_boot.models.entities.Role;
 import com.example.base_spring_boot.models.entities.User;
 import com.example.base_spring_boot.models.repositories.IUserRepository;
 import com.example.base_spring_boot.models.services.IAuthService;
+import com.example.base_spring_boot.models.services.IRefreshTokenService;
 import com.example.base_spring_boot.models.services.IRoleService;
 import com.example.base_spring_boot.security.jwt.JwtUtils;
 import com.example.base_spring_boot.security.principal.MyUserDetails;
@@ -34,6 +36,7 @@ public class AuthServiceImpl implements IAuthService
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtUtils jwtUtils;
+    private final IRefreshTokenService refreshTokenService;
 
     @Override
     public void register(RegisterReq req)
@@ -65,9 +68,13 @@ public class AuthServiceImpl implements IAuthService
         MyUserDetails userDetails = (MyUserDetails) authentication.getPrincipal();
 
         assert userDetails != null;
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(userDetails.getId());
+
         return JwtRes.builder()
                 .accessToken(jwtUtils.generateToken(userDetails.getUsername()))
                 .roles(userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(Collectors.toSet()))
+                .fullName(userDetails.getFullName())
+                .refreshToken(refreshToken.getToken())
                 .build();
     }
 

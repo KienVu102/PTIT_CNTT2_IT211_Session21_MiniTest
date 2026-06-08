@@ -61,4 +61,14 @@ public class MyUserDetails implements UserDetails
     {
         return true;
     }
+
+    public Long getId()
+    {
+        return this.user.getId();
+    }
+
+    public String getFullName()
+    {
+        return this.user.getFullName();
+    }
 }

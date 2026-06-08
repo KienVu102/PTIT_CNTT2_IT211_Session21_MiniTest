@@ -17,7 +17,6 @@ public class RoleDataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String @NonNull ... args) throws Exception {
-        // Kiểm tra xem database đã có dữ liệu Role chưa để tránh insert trùng lặp
         if (roleRepository.count() == 0) {
 
             Role adminRole = new Role();
